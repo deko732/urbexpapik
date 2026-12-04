@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d16">
+<title>PAPIKURBEX V4 — персональная медиастраница</title>
+<style>
+:root{--bg:#090d16;--panel:#111827;--panel2:#172235;--line:#26364d;--muted:#9baac0;--text:#f4f7fb;--blue:#63a8ff;--cyan:#66e0d2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#183b67 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:5;background:#090d16eF;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff13}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;letter-spacing:.11em;font-size:18px}.brand span{color:var(--blue)}nav{display:flex;gap:24px;color:#c2cede;font-size:14px}nav a:hover{color:white}nav a.telegram{border:1px solid #31536f;border-radius:999px;padding:6px 10px;color:#9ee8ff}
+.hero{padding:58px 0 34px}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-.055em;margin:13px 0 18px}.lead{color:#bdc9d9;max-width:570px;font-size:17px}
+.pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}.pill{border:1px solid var(--line);background:#ffffff08;padding:7px 12px;border-radius:999px;font-size:12px;color:#d7e2f1}.pill.status{border-color:#876c36;color:#f4d28a}
+.hero-photo{border:1px solid #ffffff20;border-radius:24px;overflow:hidden;position:relative;box-shadow:0 25px 80px #0008;min-height:310px}.hero-photo img{width:100%;height:360px;object-fit:cover;display:block}.photo-label{position:absolute;left:14px;bottom:14px;background:#080d17d9;padding:9px 13px;border-radius:12px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 38px}.stat{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:16px}.stat b{display:block;font-size:25px}.stat span{color:var(--muted);font-size:12px}
+section{padding:24px 0 38px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}.section-head h2{font-size:27px;letter-spacing:-.03em;margin:0}.section-head p{color:var(--muted);font-size:13px;margin:4px 0 0}
+.notice{background:linear-gradient(120deg,#13263c,#111827);border:1px solid #2a496b;border-radius:18px;padding:17px 19px;color:#c8d7e9;margin-bottom:20px}.notice strong{color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden}.card img{width:100%;height:220px;object-fit:cover;display:block}.card-body{padding:14px 15px}.card h3{font-size:15px;margin:0 0 5px}.meta{color:var(--muted);font-size:12px}
+.video-card video{width:100%;aspect-ratio:16/10;background:#05070b;display:block;object-fit:contain}.video-card .card-body{display:flex;justify-content:space-between;align-items:center}
+footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:38px}.hero-photo img{height:280px}.grid{grid-template-columns:repeat(2,1fr)}nav{gap:12px;font-size:12px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:21px}}
+@media(max-width:480px){.wrap{width:min(100% - 24px,1120px)}.grid{grid-template-columns:1fr}.card img{height:230px}nav a:nth-child(2){display:none}.brand{font-size:16px}.section-head h2{font-size:23px}}
+.intro-splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#172a43 0,transparent 42%),#090d16;color:var(--text);opacity:1;visibility:visible;transition:opacity .95s ease,visibility .95s ease}
+.intro-splash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.intro-splash__content{padding:24px;text-align:center;animation:splash-enter .8s cubic-bezier(.2,.75,.25,1) both}
+.intro-splash__eyebrow{margin:0;color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.28em;text-transform:uppercase}
+.intro-splash__title{margin:16px 0 20px;font-size:clamp(40px,10vw,96px);font-weight:900;line-height:.95;letter-spacing:.025em}
+.intro-splash__title span{display:block;color:var(--blue)}
+.intro-splash__rule{display:block;width:78px;height:2px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:splash-glow 1.2s ease-in-out infinite alternate}
+.intro-splash__skip{position:absolute;right:24px;bottom:24px;padding:9px 14px;border:1px solid #ffffff30;border-radius:999px;background:#ffffff0a;color:#d7e2f1;font:inherit;font-size:13px;cursor:pointer}
+.intro-splash__skip:hover{border-color:#66e0d2;color:white}
+@keyframes splash-enter{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes splash-glow{from{opacity:.45;transform:scaleX(.8)}to{opacity:1;transform:scaleX(1.15)}}
+@media(prefers-reduced-motion:reduce){.intro-splash,.intro-splash *{animation:none!important;transition:none!important}}</style>
+</head>
+<body>
+<div class="intro-splash" id="introSplash" role="status" aria-label="Papik Urbex intro">
+<div class="intro-splash__content"><p class="intro-splash__eyebrow">PAPIKURBEX</p><h2 class="intro-splash__title">papik <span>urbex</span></h2><span class="intro-splash__rule" aria-hidden="true"></span></div>
+<button class="intro-splash__skip" type="button">Пропустить</button>
+</div>
+<header><div class="wrap nav"><a class="brand" href="#">PAPIK<span>URBEX</span></a><nav><a href="#about">Профиль</a><a href="#photos">Фото</a><a href="#videos">Видео</a><a class="telegram" href="https://t.me/dekott" target="_blank" rel="noopener noreferrer">@dekott</a></nav></div></header>
+<main class="wrap">
+<section class="hero" id="about">
+<div class="hero-grid">
+<div>
+<div class="eyebrow">Персональная страница · медиа-профиль</div>
+<h1>PAPIK<br><span style="color:var(--blue)">URBEX</span></h1>
+<p class="lead">Фото, видео и публикации papikurbex — в одном месте. Здесь собраны материалы, предоставленные владельцем профиля.</p>
+<div class="pills"><span class="pill">PAPIKURBEX</span><span class="pill status">Статус проверки: не проводилась</span></div>
+</div>
+<div class="hero-photo"><img src="media/photo-02.jpeg" alt="Фото, предоставленное владельцем профиля"><div class="photo-label">PAPIKURBEX · Фото профиля</div></div>
+</div>
+<div class="stats"><div class="stat"><b>2</b><span>Фотографии</span></div><div class="stat"><b>8</b><span>Видеозаписей</span></div><div class="stat"><b>01</b><span>Профиль</span></div></div>
+<div class="notice"><strong>О статусе:</strong> эта страница — личная медиаподборка. Значок официальной верификации платформы не присвоен; достоверность биографических сведений и публикаций отдельно не проверялась.</div>
+</section>
+<section id="photos">
+<div class="section-head"><div><h2>Фотографии</h2><p>Материалы, загруженные владельцем профиля</p></div></div>
+<div class="grid">
+<article class="card"><img src="media/photo-01.jpeg" alt="Фото 1"><div class="card-body"><h3>Фотография 01</h3><div class="meta">Галерея PAPIKURBEX</div></div></article>
+<article class="card"><img src="media/photo-02.jpeg" alt="Фото 2"><div class="card-body"><h3>Фотография 02</h3><div class="meta">Галерея PAPIKURBEX</div></div></article>
+</div>
+</section>
+<section id="videos">
+<div class="section-head"><div><h2>Видео</h2><p>Видеозаписи можно смотреть прямо на странице</p></div></div>
+<div class="grid">
+<article class="card video-card"><video controls preload="metadata" playsinline><source src="media/video-01.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video><div class="card-body"><h3>Видео 01</h3><span class="meta">PAPIKURBEX</span></div></article>
+<article class="card video-card"><video controls preload="metadata" playsinline><source src="media/video-02.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video><div class="card-body"><h3>Видео 02</h3><span class="meta">PAPIKURBEX</span></div></article>
+<article class="card video-card"><video controls preload="metadata" playsinline><source src="media/video-03.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video><div class="card-body"><h3>Видео 03</h3><span class="meta">PAPIKURBEX</span></div></article>
+<article class="card video-card"><video controls preload="metadata" playsinline><source src="media/video-04.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video><div class="card-body"><h3>Видео 04</h3><span class="meta">PAPIKURBEX</span></div></article>
+<article class="card video-card"><video controls preload="metadata" playsinline><source src="media/video-05.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video><div class="card-body"><h3>Видео 05</h3><span class="meta">PAPIKURBEX</span></div></article>
+<article class="card video-card"><video controls preload="metadata" playsinline><source src="media/video-06.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video><div class="card-body"><h3>Видео 06</h3><span class="meta">PAPIKURBEX</span></div></article>
+<article class="card video-card"><video controls preload="metadata" playsinline><source src="media/video-07.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video><div class="card-body"><h3>Видео 07</h3><span class="meta">PAPIKURBEX</span></div></article>
+<article class="card video-card"><video controls preload="metadata" playsinline><source src="media/video-08.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video><div class="card-body"><h3>Видео 08</h3><span class="meta">PAPIKURBEX</span></div></article>
+</div>
+</section>
+</main>
+<footer><div class="wrap foot"><span>© PAPIKURBEX · Персональная медиастраница</span><span>Материалы размещены как предоставленные владельцем. Верификация не заявляется.</span><a href="https://t.me/dekott" target="_blank" rel="noopener noreferrer">@dekott в Telegram</a></div></footer>
+<script>
+(() => {
+  const splash = document.getElementById("introSplash");
+  if (!splash) return;
+  let dismissed = false;
+  const dismiss = () => {
+    if (dismissed) return;
+    dismissed = true;
+    splash.classList.add("is-leaving");
+    splash.setAttribute("aria-hidden", "true");
+    window.setTimeout(() => splash.remove(), 1000);
+  };
+  splash.querySelector(".intro-splash__skip").addEventListener("click", dismiss, { once: true });
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.setTimeout(dismiss, reducedMotion ? 100 : 2600);
+})();
+</script>
+</body></html>
